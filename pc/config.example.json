@@ -1,0 +1,27 @@
+{
+  "device": "192.168.1.50",
+  "hermes": {
+    "sessions": 0,
+    "tokens": 0,
+    "streak": 0,
+    "model": "--"
+  },
+  "workbuddy": {
+    "online": false,
+    "task": "（无任务）",
+    "state": "空闲",
+    "sessions_today": 0,
+    "tokens_today": 0,
+    "todo": 0,
+    "in_progress": 0,
+    "done": 0,
+    "model": "--"
+  },
+  "deepseek_today_cost": "--",
+  "deepseek_requests": "--",
+  "deepseek_tokens": "--",
+  "gemini_quota": "--",
+  "gemini_today_cost": "--",
+  "gemini_requests": "--",
+  "gemini_tokens": "--"
+}

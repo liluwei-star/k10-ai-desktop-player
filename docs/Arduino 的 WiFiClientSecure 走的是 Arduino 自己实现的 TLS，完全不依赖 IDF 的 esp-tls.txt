@@ -1,0 +1,76 @@
+根因彻底钉死了。
+
+lwip_connect 171.214.25.232:443 rc=0 耗时 5 ms   ← lwIP 原生 socket 连 443 完全成功！
+WiFiClient 直连 :443 ok=1 耗时 5 ms              ← Arduino 也成功
+IP直连 (esp_http_client) err=0x7002 耗时 27 ms  ← 只有 esp_http_client 失败
+lwIP 层、TCP 层、443 端口全部正常。只有 esp_http_client 这条路失败 —— 它的上层逻辑在 connect 阶段就返回了。
+
+现在我知道往哪查了：esp_http_client 在 connect 前会做 DNS + SNI + 证书相关准备。我查它的 esp_transport_tcp_set_interface_name 和 esp_transport_connect 路径 —— 尤其那个 interface_name。
+
+关键怀疑：esp_http_client 需要指定网卡（WIFI_STA_DEF），而 Arduino 路径不需要。
+
+运行命令
+关键：esp_transport_connect → esp_tls_conn_new_sync / esp_tls_init。查 esp_tls_init 依赖什么 —— 这是 TLS 初始化处。
+
+运行命令
+找到了！ libesp-tls.a 依赖 http_parser_parse_url / http_parser_url_init —— 它用 http_parser 解析 URL。而这正是与自编 lwIP 无关的上层环节。
+
+关键点：http_parser_parse_url 解析失败会导致 esp_tls_init 返回 ESP_ERR_ESP_INVALID_URL，进而 esp_transport_connect 失败。但我们的 URL 是标准格式……
+
+我直接查 esp_tls_init 的 URL 解析逻辑。
+
+运行命令
+注意到 esp-tls 用了 mbedtls_ssl_setup / mbedtls_x509_crt_parse（Arduino 那一套用的是 sslclient_context）。但这些都是 IDF 原生的。
+
+我换个更高效的验证路径：不猜 esp_http_client 内部，而是直接用 esp_tls API 自己做 HTTPS —— 它是 esp_http_client 的底层，一定避开了出问题的那段上层逻辑。
+
+不过先做一件事：确认 esp_http_client 是否因为缺少 esp_netif 的 DNS/interface 配置而在 connect 前就失败。查 esp_http_client_config_t 有无 transport_type 之外的必要字段。
+
+运行命令
+关键发现！ esp_http_client_config_t 有 host、port、path、query 独立字段，注释说：
+
+url — "the information on the URL is most important, it overrides the other fields below"
+
+而且 esp_http_client 会用 http_parser_parse_url 解析 URL。
+
+我的 URL 是 https://api.deepseek.com/user/balance —— 完全标准。但注意 esp_transport_tcp_set_interface_name 依赖 if_name（struct ifreq *）—— 这个结构体在 Arduino 的 lwIP 里可能不存在/大小不同！
+
+这正是自编 lwIP 会破坏的地方。Arduino 的 lwIP 没有 struct ifreq。我验证。
+
+运行命令
+struct ifreq 在 lwIP 的 sockets.h 里。我确认自编 lwIP 版本里这个结构体的定义是否与预编译的 libesp_http_client.a 编译时一致 —— 这正是 ABI 不匹配的高发点。
+
+运行命令
+ifreq 一致。ABI 不匹配这条路排除。
+
+我已经把范围缩到最小了：lwIP 层正常、TCP 正常、只有 esp_http_client 失败。最高效的做法是绕开 esp_http_client 的上层逻辑，直接用 esp_tls API 做 HTTPS —— 它是 esp_http_client 的底层，且 radio 已证明 TLS 在这台设备上可行。
+
+先确认 esp_tls 的接口签名。
+
+运行命令
+esp_tls 接口齐全。但用 esp_tls 要自己实现 HTTP 解析（响应头 + body），工作量大。
+
+先做一个更省力的验证：用 esp_tls 只做一次 TLS 握手 + 读响应头，看是否能通。这能直接判断「TLS 路径可用」，然后我再决定是走 esp_tls 手写 HTTP 还是走 Arduino WiFiClientSecure。
+
+不过等等 —— 有个更简单的思路我一直没试：Arduino 的 WiFiClientSecure。radio 已经用它成功做过 TLS（IP 直连 + SNI）。我直接用它来做 HTTPS GET。
+
+运行命令
+setCACertBundle 需要 bundle 指针。查 Arduino 提供的 bundle 符号。
+
+运行命令
+这是关键突破。 Arduino 的 esp_crt_bundle.c 是这个框架自己重新实现的（不是 IDF 原版）—— 它用 mbedtls_x509_crt + 自定义 verify callback 实现 bundle 校验。
+
+这意味着：Arduino 的 WiFiClientSecure 走的是 Arduino 自己实现的 TLS，完全不依赖 IDF 的 esp-tls，因此也不受 esp_http_client 那条失败路径的影响。而 radio 的 HTTPS 台一直在正常工作，证明了这条路在这台设备上是通的。
+
+我现在把自取改成走 WiFiClientSecure（radio 的成熟做法：IP 直连 + SNI + bundle 校验）。
+
+运行命令
+完全清楚了。WiFiClientSecure 支持 bundle 校验（useRootCABundle 分支 → arduino_esp_crt_bundle_attach），走 Arduino 自己实现的 mbedtls，不碰 IDF esp-tls。
+
+现在我把自取的 HTTPS 改成用 WiFiClientSecure（radio 的成熟模式）。重写 httpsGet。
+
+读取 c:\Users\llw\Desktop\MYprogram\unihiker_k10\screen play\src\ai_fetch.cpp
+现在重写 httpsGet，改用 WiFiClientSecure（Arduino 自己的 mbedtls 实现，radio 已验证可用）。
+
+读取 c:\Users\llw\Desktop\MYprogram\unihiker_k10\screen play\src\ai_fetch.cpp
+Now I'll replace the whole httpsGet implementation with the WiFiClientSecure approach.

@@ -1,0 +1,33 @@
+# 构建产物
+.pio/
+build/
+dist/
+sdkconfig
+sdkconfig.old
+*.elf
+*.map
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 本地凭据（严禁提交）
+config.py
+secrets.h
+pc/config.json
+pc/secrets.json
+pc/device_ip.txt
+pc/push_log.txt
+
+# 日志与临时
+logs/
+*.log
+_diag_archive/
+.tmp_diff/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store

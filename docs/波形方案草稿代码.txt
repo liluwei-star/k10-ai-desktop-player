@@ -1,0 +1,99 @@
+// ==== 草稿：从 radio.cpp 提取的波形方案片段（供论证，暂未启用）====
+
+// ============================================================
+// ★★★ 2026-12-14 真实波形采样（给电台页画【真·示波器波形】用）★★★
+// ============================================================
+// 【为什么需要】
+//   原来电台页的「电平条」是纯公式生成的假动画：
+//     h = 10 + ((i * 7 + t) % 38)      ← main.cpp renderRadio()
+//   → 形状永远一模一样，用户一眼看出是假的。
+//
+// 【数据从哪来】
+//   不需要麦克风、不需要 ADC、不需要 FFT。
+//   write 任务里 dst[] 就是【即将写进 I2S 的真实 PCM】，
+//   在这里抓一份快照给 UI 画波形即可（旁路，不动解码逻辑）。
+//
+// 【采样方式】（参考 ESP32 示波器类开源项目的通用做法）
+//   ① 每轮写出（≈42.7ms）抓一批样本，用【跨轮拼接】把时间轴拉长，
+//      这样一屏能看到几百毫秒的音频形状，而不是 40ms 的一个片段。
+//   ② 存【min/max 包络】而不是原始样本：
+//      屏幕只有 28 列，采样点远多于列数时，
+//      「每列画一条从 min 连到 max 的竖线」比逐点连线快得多、也好看得多
+//      （这是 ESP32 TFT 示波器类项目的标准画法）。
+//   ③ 【过零触发】：波形起点取「信号穿越中值且由负变正」的那一点，
+//      波形才不会每帧左右乱跳 —— 这是「像不像真示波器」的分水岭。
+//
+// 【并发安全】
+//   写侧（write 任务）只写自己的那份槽位；读侧（UI 主循环）读另一份槽位，
+//   用 s_waveSeq 做奇偶翻转（seqlock 风格），不需要额外互斥量、不阻塞音频链路。
+#define WAVE_COLS      28          // 与 UI 的波形列数一致
+#define WAVE_BUCKETS   112         // 包络桶数（= WAVE_COLS × 4，抽样更细）
+static int16_t  s_waveMin[WAVE_BUCKETS];
+static int16_t  s_waveMax[WAVE_BUCKETS];
+static volatile uint32_t s_waveSeq = 0;   // 奇偶：偶=读侧可读，奇=写入中
+static volatile uint32_t s_waveStamp = 0;// 最近一次更新时间（ms）
+static volatile uint8_t  s_waveValid = 0;// 已有有效数据
+
+// 跨轮拼接：把多轮 42.7ms 的样本接成一条长包络
+static int16_t  s_waveAcc[WAVE_BUCKETS * 2];  // 累积的 min/max（交替存）
+static uint16_t s_waveAccFill = 0;
+static int16_t  s_waveLast = 0;
+
+
+        // ★★★ 2026-12-14 真实波形采样（旁路，不动解码/写出逻辑）★★★
+        // ============================================================
+        //   dst[] 此刻就是【即将写进 I2S 的真实 PCM】（已过音量与淡入淡出），
+        //   抓一份快照给电台页画真·示波器波形。
+        //   走 min/max 包络：把本轮样本按时间切成若干桶，每桶记 min/max。
+        //   跨轮拼接后一屏可覆盖约 0.5 秒音频，形状随音乐真实起伏。
+        {
+            // ★ seqlock：写侧先把序号翻成【奇数】（= 正在写，读侧应跳过），
+            //   写完全部数据后再翻回【偶数】（= 数据就绪）。
+            //   读侧：读到偶数 → 拷贝数据 → 再读一次序号，若变了说明期间被写 → 丢弃。
+            s_waveSeq++;                        // → 奇数（写入中）
+            // 本轮取多少个采样点：按 nFrames 均分，取到 WAVE_BUCKETS 个桶
+            const uint32_t perBucket = (uint32_t)(nFrames / WAVE_BUCKETS);
+            if (perBucket >= 1) {
+                for (uint32_t b = 0; b < WAVE_BUCKETS; b++) {
+                    const uint16_t *base = (const uint16_t *)(dst + (size_t)b * perBucket * 2);
+                    int32_t mn = 32767, mx = -32768;
+                    for (uint32_t k = 0; k < perBucket; k++) {
+                        int32_t v = (int32_t)base[k * 2];   // 取 L 声道（L==R）
+                        if (v < mn) mn = v;
+                        if (v > mx) mx = v;
+                    }
+                    s_waveMin[b] = (int16_t)mn;
+                    s_waveMax[b] = (int16_t)mx;
+                }
+                s_waveValid = 1;
+                s_waveStamp = millis();
+            }
+            s_waveSeq++;                        // → 偶数（数据就绪）
+        }
+
+
+// ★ 2026-12-14 真实波形读取（UI 侧调用；seqlock 保证读到一致的一帧）
+bool radioWavePeek(int16_t *outMin, int16_t *outMax, int buckets) {
+    if (!outMin || !outMax || buckets <= 0) return false;
+    if (buckets > WAVE_BUCKETS) buckets = WAVE_BUCKETS;
+    if (!s_waveValid) return false;
+    uint32_t s1 = s_waveSeq;
+    if (s1 & 1) return false;              // 奇数 = 写侧正在写，本轮放弃
+    memcpy(outMin, s_waveMin, buckets * sizeof(int16_t));
+    memcpy(outMax, s_waveMax, buckets * sizeof(int16_t));
+    uint32_t s2 = s_waveSeq;
+    if (s2 != s1) return false;            // 拷贝期间被改写 → 丢弃
+    return true;
+}
+
+uint32_t radioWaveStamp() { return s_waveStamp; }
+
+const char *radioStateText() {
+
+// ==== radio.h 接口草稿 ====
+// ★ 2026-12-14 真实波形数据（给电台页画真·示波器波形）
+//   数据源 = 写进 I2S 之前的真实 PCM（旁路采样，不动解码链路）。
+//   outMin/outMax 长度需 ≥ RADIO_WAVE_BUCKETS，返回 true 表示取到了新数据。
+#define RADIO_WAVE_BUCKETS 112
+bool radioWavePeek(int16_t *outMin, int16_t *outMax, int buckets);
+uint32_t radioWaveStamp();               // 最近一次更新的毫秒时间戳

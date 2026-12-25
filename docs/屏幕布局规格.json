@@ -1,0 +1,2744 @@
+{
+  "screen": {
+    "w": 240,
+    "h": 320,
+    "colorspace": "RGB565",
+    "note": "K10 竖屏 240x320"
+  },
+  "constants": {
+    "SCREEN_W": "240",
+    "SCREEN_H": "320",
+    "eCNAndENFont16": "16px 中英混排（CJK 步进 12px，ASCII 查 ASCII_GetInterval 表）",
+    "BODY_X": "5",
+    "GAP_TEMP_HUM": "3",
+    "INNER": "0",
+    "REAL_INNER": "0",
+    "MIN_GAP": "3",
+    "QX": "0",
+    "QY": "224",
+    "AROWS": "17",
+    "LX": "0",
+    "TOP": "162",
+    "BAR_W": "3",
+    "BAR_GAP": "6",
+    "logo.h 尺寸": "78 x 21"
+  },
+  "themes": [
+    {
+      "name": "深空蓝",
+      "bg": "0x0B1020",
+      "panel": "0x151D33",
+      "text": "0xE8EEFF",
+      "sub": "0x8FA3C8",
+      "accent": "0x00E5FF",
+      "warn": "0xFFB74D",
+      "danger": "0xFF5C5C",
+      "crt-bg": "0x261C07",
+      "crt-trace": "0x00E5FF"
+    },
+    {
+      "name": "极光绿",
+      "bg": "0x071A17",
+      "panel": "0x0F2A25",
+      "text": "0xE6FFF5",
+      "sub": "0x8FC7B5",
+      "accent": "0x36F1A0",
+      "warn": "0xFFD166",
+      "danger": "0xFF5C5C",
+      "crt-bg": "0x261C07",
+      "crt-trace": "0x36F1A0"
+    },
+    {
+      "name": "琥珀橙",
+      "bg": "0x1C1408",
+      "panel": "0x2B2010",
+      "text": "0xFFF3DC",
+      "sub": "0xC9B48F",
+      "accent": "0xFFB74D",
+      "warn": "0xFF6B6B",
+      "danger": "0xFF3B3B",
+      "crt-bg": "0x261C07",
+      "crt-trace": "0xFFB74D"
+    },
+    {
+      "name": "星云紫",
+      "bg": "0x140B22",
+      "panel": "0x22143A",
+      "text": "0xF5EAFF",
+      "sub": "0xB79BD1",
+      "accent": "0xB986FF",
+      "warn": "0xFF7AB6",
+      "danger": "0xFF4D6D",
+      "crt-bg": "0x261C07",
+      "crt-trace": "0xB986FF"
+    },
+    {
+      "name": "全黑",
+      "bg": "0x000000",
+      "panel": "0x111111",
+      "text": "0xFFFFFF",
+      "sub": "0x888888",
+      "accent": "0x00E5FF",
+      "warn": "0xFFB74D",
+      "danger": "0xFF5C5C",
+      "crt-bg": "0x261C07",
+      "crt-trace": "0x00E5FF"
+    },
+    {
+      "name": "烈焰红",
+      "bg": "0x1A0505",
+      "panel": "0x2E0A0A",
+      "text": "0xFFF0EE",
+      "sub": "0xFF9E93",
+      "accent": "0xFF3B30",
+      "warn": "0xFFB300",
+      "danger": "0xFF1744",
+      "crt-bg": "0x2A0806",
+      "crt-trace": "0xFF6B5A"
+    },
+    {
+      "name": "荧光绿",
+      "bg": "0x04140A",
+      "panel": "0x082010",
+      "text": "0xEFFFF0",
+      "sub": "0x86E0A0",
+      "accent": "0x39FF6A",
+      "warn": "0xFFE600",
+      "danger": "0xFF2D55",
+      "crt-bg": "0x062010",
+      "crt-trace": "0x7CFFA0"
+    },
+    {
+      "name": "电光青",
+      "bg": "0x021318",
+      "panel": "0x04232A",
+      "text": "0xE6FEFF",
+      "sub": "0x74C8D4",
+      "accent": "0x00E5FF",
+      "warn": "0xFFD500",
+      "danger": "0xFF4D6D",
+      "crt-bg": "0x04222A",
+      "crt-trace": "0x66F2FF"
+    },
+    {
+      "name": "品红洋红",
+      "bg": "0x180414",
+      "panel": "0x2A0824",
+      "text": "0xFFE8FF",
+      "sub": "0xD68FCB",
+      "accent": "0xFF2ED1",
+      "warn": "0xFFC400",
+      "danger": "0xFF1F6B",
+      "crt-bg": "0x260620",
+      "crt-trace": "0xFF7BE0"
+    },
+    {
+      "name": "熔岩橙",
+      "bg": "0x1C0B02",
+      "panel": "0x2E1404",
+      "text": "0xFFF2E0",
+      "sub": "0xDDA978",
+      "accent": "0xFF7A00",
+      "warn": "0xFFD100",
+      "danger": "0xE8331F",
+      "crt-bg": "0x2A1204",
+      "crt-trace": "0xFFB25E"
+    },
+    {
+      "name": "紫外罗兰",
+      "bg": "0x0E0620",
+      "panel": "0x190C33",
+      "text": "0xF0E8FF",
+      "sub": "0xB49AD8",
+      "accent": "0x8B5CFF",
+      "warn": "0xFFD500",
+      "danger": "0xFF3D71",
+      "crt-bg": "0x180B30",
+      "crt-trace": "0xB79AFF"
+    },
+    {
+      "name": "薄荷青",
+      "bg": "0x04201C",
+      "panel": "0x083430",
+      "text": "0xE8FFF8",
+      "sub": "0x7FCFC0",
+      "accent": "0x00FFB2",
+      "warn": "0xFFC400",
+      "danger": "0xFF5470",
+      "crt-bg": "0x062A24",
+      "crt-trace": "0x62FFD2"
+    },
+    {
+      "name": "赛博粉",
+      "bg": "0x1B0716",
+      "panel": "0x2C0D24",
+      "text": "0xFFE9F8",
+      "sub": "0xD08CC0",
+      "accent": "0xFF6EC7",
+      "warn": "0xFFD166",
+      "danger": "0xFF1744",
+      "crt-bg": "0x280D20",
+      "crt-trace": "0xFF9BDC"
+    },
+    {
+      "name": "深海靛",
+      "bg": "0x050B22",
+      "panel": "0x0A1538",
+      "text": "0xE4EBFF",
+      "sub": "0x8C9AD4",
+      "accent": "0x4D7CFF",
+      "warn": "0xFFB300",
+      "danger": "0xFF4B4B",
+      "crt-bg": "0x081130",
+      "crt-trace": "0x8FA8FF"
+    },
+    {
+      "name": "亮纸白",
+      "bg": "0xF2F0EA",
+      "panel": "0xFFFFFF",
+      "text": "0x1A1A1A",
+      "sub": "0x6B6B6B",
+      "accent": "0xD6203A",
+      "warn": "0xB26A00",
+      "danger": "0xC8102E",
+      "crt-bg": "0x1C1C22",
+      "crt-trace": "0xE05A6E"
+    },
+    {
+      "name": "柠檬黄",
+      "bg": "0xFFD60A",
+      "panel": "0xD3B108",
+      "text": "0x14110A",
+      "sub": "0x6B5200",
+      "accent": "0x0E2460",
+      "warn": "0x8A3A00",
+      "danger": "0xB00020",
+      "crt-bg": "0x221A00",
+      "crt-trace": "0x5AA8F0"
+    },
+    {
+      "name": "中国红",
+      "bg": "0xFF4A38",
+      "panel": "0xFFD0CB",
+      "text": "0x2A0503",
+      "sub": "0x6E2114",
+      "accent": "0x0E2460",
+      "warn": "0x6A2A00",
+      "danger": "0x7A0030",
+      "crt-bg": "0x241010",
+      "crt-trace": "0xFF6A50"
+    },
+    {
+      "name": "天空蓝",
+      "bg": "0x1E90FF",
+      "panel": "0xC4E2FF",
+      "text": "0x06203A",
+      "sub": "0x17415F",
+      "accent": "0x7A0030",
+      "warn": "0x0E2460",
+      "danger": "0x3A0080",
+      "crt-bg": "0x0A1A2E",
+      "crt-trace": "0xFF5A6E"
+    },
+    {
+      "name": "桃红",
+      "bg": "0xE8115C",
+      "panel": "0xF9C1D5",
+      "text": "0x2A0413",
+      "sub": "0x4A1028",
+      "accent": "0x0A2452",
+      "warn": "0x4A1E00",
+      "danger": "0x2E0066",
+      "crt-bg": "0x2A0A18",
+      "crt-trace": "0xFF6BA8"
+    },
+    {
+      "name": "落日橙",
+      "bg": "0xFF9E00",
+      "panel": "0xFFE6BD",
+      "text": "0x3A1A00",
+      "sub": "0x6B3000",
+      "accent": "0x6A00B5",
+      "warn": "0x8A3A00",
+      "danger": "0xB00020",
+      "crt-bg": "0x2A1000",
+      "crt-trace": "0xC77BFF"
+    },
+    {
+      "name": "荧光祖母绿",
+      "bg": "0x00C853",
+      "panel": "0x80FFB4",
+      "text": "0x062A14",
+      "sub": "0x11452E",
+      "accent": "0x0A2452",
+      "warn": "0x5A2600",
+      "danger": "0x6E0014",
+      "crt-bg": "0x062E10",
+      "crt-trace": "0x7CFF9E"
+    },
+    {
+      "name": "湖蓝青",
+      "bg": "0x00B7C7",
+      "panel": "0x80F5FF",
+      "text": "0x04232B",
+      "sub": "0x11454F",
+      "accent": "0x7A0030",
+      "warn": "0x5A2600",
+      "danger": "0x3A0080",
+      "crt-bg": "0x042A2E",
+      "crt-trace": "0x8CF2FF"
+    },
+    {
+      "name": "电光紫",
+      "bg": "0xB44CFF",
+      "panel": "0xDAA6FF",
+      "text": "0x2A0838",
+      "sub": "0x4A1466",
+      "accent": "0x0A2452",
+      "warn": "0x5A2600",
+      "danger": "0x6E0014",
+      "crt-bg": "0x2A0A48",
+      "crt-trace": "0xE0A8FF"
+    },
+    {
+      "name": "正品红",
+      "bg": "0xFF4DF5",
+      "panel": "0xFFA6FA",
+      "text": "0x2A0430",
+      "sub": "0x4A1060",
+      "accent": "0x0A2452",
+      "warn": "0x5A2600",
+      "danger": "0x0E4A00",
+      "crt-bg": "0x33072E",
+      "crt-trace": "0xFF9CEA"
+    },
+    {
+      "name": "玫金橙",
+      "bg": "0xFF6600",
+      "panel": "0xFFB280",
+      "text": "0x2A1400",
+      "sub": "0x5A3400",
+      "accent": "0x0A2452",
+      "warn": "0x6E0014",
+      "danger": "0x3A0080",
+      "crt-bg": "0x2E1000",
+      "crt-trace": "0xFFB25E"
+    },
+    {
+      "name": "牛仔蓝",
+      "bg": "0x3D5A80",
+      "panel": "0x24374F",
+      "text": "0xFFFFFF",
+      "sub": "0xC8D4E4",
+      "accent": "0xFFA200",
+      "warn": "0x00E5FF",
+      "danger": "0xFF8CB4",
+      "crt-bg": "0x0C1A2E",
+      "crt-trace": "0xFFB43C"
+    },
+    {
+      "name": "咖啡棕",
+      "bg": "0x4A3020",
+      "panel": "0x2C1D12",
+      "text": "0xFFF4E6",
+      "sub": "0xC4BDB2",
+      "accent": "0xE8A800",
+      "warn": "0x00E5C0",
+      "danger": "0xFF3C00",
+      "crt-bg": "0x1C1008",
+      "crt-trace": "0xFFC44A"
+    },
+    {
+      "name": "勃艮第",
+      "bg": "0x4A1220",
+      "panel": "0x2C0A14",
+      "text": "0xFFEDE8",
+      "sub": "0xC0A8A0",
+      "accent": "0xE8A800",
+      "warn": "0x00E5C0",
+      "danger": "0xFF2D55",
+      "crt-bg": "0x240810",
+      "crt-trace": "0xFF9A5C"
+    },
+    {
+      "name": "牛油果绿",
+      "bg": "0x9CBF3A",
+      "panel": "0xC9DC93",
+      "text": "0x1E2206",
+      "sub": "0x4E5646",
+      "accent": "0x0A2452",
+      "warn": "0x7A0030",
+      "danger": "0x0A4A1E",
+      "crt-bg": "0x141E08",
+      "crt-trace": "0xC8E86A"
+    },
+    {
+      "name": "玫瑰陶",
+      "bg": "0xE08C7C",
+      "panel": "0xECBAB0",
+      "text": "0x241009",
+      "sub": "0x554840",
+      "accent": "0x0A2452",
+      "warn": "0x1C4B00",
+      "danger": "0x6E0A2A",
+      "crt-bg": "0x28100C",
+      "crt-trace": "0xFFB08C"
+    },
+    {
+      "name": "亚麻米",
+      "bg": "0xC9B896",
+      "panel": "0xE1D8C5",
+      "text": "0x241A0C",
+      "sub": "0x4E4638",
+      "accent": "0x0A2452",
+      "warn": "0x6E0A2A",
+      "danger": "0x1E5A00",
+      "crt-bg": "0x221A10",
+      "crt-trace": "0xF0DCA0"
+    }
+  ],
+  "draw_calls": [
+    {
+      "line": 753,
+      "func": "putPx",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "int x",
+        "y": "int y",
+        "w": "int w",
+        "h": "int h",
+        "color": "uint32_t color"
+      },
+      "raw": "static void fillBitmap(int x, int y, int w, int h, uint32_t color) {"
+    },
+    {
+      "line": 757,
+      "func": "putPx",
+      "prim": "canvasDrawBitmap",
+      "args": {
+        "x": "x",
+        "y": "y",
+        "w": "w",
+        "h": "h",
+        "buf": "sFillBuf"
+      },
+      "raw": "k10.canvas->canvasDrawBitmap(x, y, w, h, sFillBuf);"
+    },
+    {
+      "line": 763,
+      "func": "fillScreen",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "0",
+        "y": "y",
+        "w": "SCREEN_W",
+        "h": "h",
+        "color": "color"
+      },
+      "raw": "fillBitmap(0, y, SCREEN_W, h, color);"
+    },
+    {
+      "line": 767,
+      "func": "drawDisc",
+      "prim": "drawDisc",
+      "args": {
+        "cx": "int cx",
+        "cy": "int cy",
+        "r": "int r",
+        "color": "uint32_t color"
+      },
+      "raw": "static void drawDisc(int cx, int cy, int r, uint32_t color) {"
+    },
+    {
+      "line": 770,
+      "func": "drawDisc",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "cx-dx",
+        "y": "cy+dy",
+        "w": "2*dx+1",
+        "h": "1",
+        "color": "color"
+      },
+      "raw": "fillBitmap(cx-dx, cy+dy, 2*dx+1, 1, color);"
+    },
+    {
+      "line": 834,
+      "func": "<global>",
+      "prim": "canvasDrawBitmap",
+      "args": {
+        "x": "x",
+        "y": "y",
+        "w": "cellW",
+        "h": "gh",
+        "buf": "sCellBuf"
+      },
+      "raw": "k10.canvas->canvasDrawBitmap(x, y, cellW, gh, sCellBuf);"
+    },
+    {
+      "line": 866,
+      "func": "drawTempBig",
+      "prim": "drawDisc",
+      "args": {
+        "cx": "dx+4",
+        "cy": "y+6",
+        "r": "3",
+        "color": "fgHex"
+      },
+      "raw": "drawDisc(dx+4, y+6, 3, fgHex); drawDisc(dx+4, y+6, 1, bgHex);"
+    },
+    {
+      "line": 866,
+      "func": "drawTempBig",
+      "prim": "drawDisc",
+      "args": {
+        "cx": "dx+4",
+        "cy": "y+6",
+        "r": "1",
+        "color": "bgHex"
+      },
+      "raw": "drawDisc(dx+4, y+6, 3, fgHex); drawDisc(dx+4, y+6, 1, bgHex);"
+    },
+    {
+      "line": 873,
+      "func": "drawWeatherIcon",
+      "prim": "drawDisc",
+      "args": {
+        "cx": "x+13",
+        "cy": "y+11",
+        "r": "7",
+        "color": "th.warn"
+      },
+      "raw": "drawDisc(x+13,y+11,7,th.warn);"
+    },
+    {
+      "line": 874,
+      "func": "drawWeatherIcon",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "x",
+        "y": "y+10",
+        "w": "4",
+        "h": "2",
+        "color": "th.warn"
+      },
+      "raw": "fillBitmap(x,y+10,4,2,th.warn); fillBitmap(x+22,y+10,4,2,th.warn);"
+    },
+    {
+      "line": 874,
+      "func": "drawWeatherIcon",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "x+22",
+        "y": "y+10",
+        "w": "4",
+        "h": "2",
+        "color": "th.warn"
+      },
+      "raw": "fillBitmap(x,y+10,4,2,th.warn); fillBitmap(x+22,y+10,4,2,th.warn);"
+    },
+    {
+      "line": 875,
+      "func": "drawWeatherIcon",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "x+12",
+        "y": "y",
+        "w": "2",
+        "h": "4",
+        "color": "th.warn"
+      },
+      "raw": "fillBitmap(x+12,y,2,4,th.warn); fillBitmap(x+12,y+18,2,4,th.warn);"
+    },
+    {
+      "line": 875,
+      "func": "drawWeatherIcon",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "x+12",
+        "y": "y+18",
+        "w": "2",
+        "h": "4",
+        "color": "th.warn"
+      },
+      "raw": "fillBitmap(x+12,y,2,4,th.warn); fillBitmap(x+12,y+18,2,4,th.warn);"
+    },
+    {
+      "line": 877,
+      "func": "drawWeatherIcon",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "x+9",
+        "y": "y+17",
+        "w": "16",
+        "h": "9",
+        "color": "th.sub"
+      },
+      "raw": "drawDisc(x+17,y+10,8,th.sub); fillBitmap(x+9,y+17,16,9,th.sub);"
+    },
+    {
+      "line": 877,
+      "func": "drawWeatherIcon",
+      "prim": "drawDisc",
+      "args": {
+        "cx": "x+17",
+        "cy": "y+10",
+        "r": "8",
+        "color": "th.sub"
+      },
+      "raw": "drawDisc(x+17,y+10,8,th.sub); fillBitmap(x+9,y+17,16,9,th.sub);"
+    },
+    {
+      "line": 878,
+      "func": "drawWeatherIcon",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "x+12",
+        "y": "y+26",
+        "w": "2",
+        "h": "5",
+        "color": "th.accent"
+      },
+      "raw": "fillBitmap(x+12,y+26,2,5,th.accent); fillBitmap(x+18,y+26,2,5,th.accent); fillBitmap(x+24,y+26,2,5,th.accent);"
+    },
+    {
+      "line": 878,
+      "func": "drawWeatherIcon",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "x+18",
+        "y": "y+26",
+        "w": "2",
+        "h": "5",
+        "color": "th.accent"
+      },
+      "raw": "fillBitmap(x+12,y+26,2,5,th.accent); fillBitmap(x+18,y+26,2,5,th.accent); fillBitmap(x+24,y+26,2,5,th.accent);"
+    },
+    {
+      "line": 878,
+      "func": "drawWeatherIcon",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "x+24",
+        "y": "y+26",
+        "w": "2",
+        "h": "5",
+        "color": "th.accent"
+      },
+      "raw": "fillBitmap(x+12,y+26,2,5,th.accent); fillBitmap(x+18,y+26,2,5,th.accent); fillBitmap(x+24,y+26,2,5,th.accent);"
+    },
+    {
+      "line": 880,
+      "func": "drawWeatherIcon",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "x+9",
+        "y": "y+11",
+        "w": "17",
+        "h": "9",
+        "color": "th.sub"
+      },
+      "raw": "drawDisc(x+9,y+12,6,th.sub); drawDisc(x+19,y+11,8,th.sub); fillBitmap(x+9,y+11,17,9,th.sub);"
+    },
+    {
+      "line": 880,
+      "func": "drawWeatherIcon",
+      "prim": "drawDisc",
+      "args": {
+        "cx": "x+9",
+        "cy": "y+12",
+        "r": "6",
+        "color": "th.sub"
+      },
+      "raw": "drawDisc(x+9,y+12,6,th.sub); drawDisc(x+19,y+11,8,th.sub); fillBitmap(x+9,y+11,17,9,th.sub);"
+    },
+    {
+      "line": 880,
+      "func": "drawWeatherIcon",
+      "prim": "drawDisc",
+      "args": {
+        "cx": "x+19",
+        "cy": "y+11",
+        "r": "8",
+        "color": "th.sub"
+      },
+      "raw": "drawDisc(x+9,y+12,6,th.sub); drawDisc(x+19,y+11,8,th.sub); fillBitmap(x+9,y+11,17,9,th.sub);"
+    },
+    {
+      "line": 895,
+      "func": "drawLogo",
+      "prim": "canvasDrawBitmap",
+      "args": {
+        "x": "240-LOGO_W",
+        "y": "3",
+        "w": "LOGO_W",
+        "h": "LOGO_H",
+        "buf": "sLogoBuf"
+      },
+      "raw": "k10.canvas->canvasDrawBitmap(240-LOGO_W, 3, LOGO_W, LOGO_H, sLogoBuf);"
+    },
+    {
+      "line": 1032,
+      "func": "drawText16",
+      "prim": "drawText16",
+      "args": {
+        "text": "const char *s",
+        "x": "int x",
+        "y": "int y",
+        "color": "uint32_t fg"
+      },
+      "raw": "static int drawText16(const char *s, int x, int y, uint32_t fg) {"
+    },
+    {
+      "line": 1037,
+      "func": "drawText16",
+      "prim": "canvasText",
+      "args": {
+        "text": "buf",
+        "x": "x",
+        "y": "y",
+        "color": "fg",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "60",
+        "wrap": "false"
+      },
+      "raw": "if (buf[0]) k10.canvas->canvasText(buf, x, y, fg, k10.canvas->eCNAndENFont16, 60, false);"
+    },
+    {
+      "line": 1042,
+      "func": "drawText16Clip",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "const char *s",
+        "x": "int x",
+        "y": "int y",
+        "color": "uint32_t fg",
+        "maxW": "int maxW"
+      },
+      "raw": "static int drawText16Clip(const char *s, int x, int y, uint32_t fg, int maxW) {"
+    },
+    {
+      "line": 1049,
+      "func": "drawText16Clip",
+      "prim": "canvasText",
+      "args": {
+        "text": "buf",
+        "x": "x",
+        "y": "y",
+        "color": "fg",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "60",
+        "wrap": "false"
+      },
+      "raw": "if (buf[0]) k10.canvas->canvasText(buf, x, y, fg, k10.canvas->eCNAndENFont16, 60, false);"
+    },
+    {
+      "line": 1071,
+      "func": "drawColPair",
+      "prim": "drawText16",
+      "args": {
+        "text": "r1[c]",
+        "x": "x",
+        "y": "y1",
+        "color": "fg"
+      },
+      "raw": "drawText16(r1[c], x, y1, fg);"
+    },
+    {
+      "line": 1072,
+      "func": "drawColPair",
+      "prim": "drawText16",
+      "args": {
+        "text": "r2[c]",
+        "x": "x",
+        "y": "y2",
+        "color": "fg"
+      },
+      "raw": "drawText16(r2[c], x, y2, fg);"
+    },
+    {
+      "line": 1087,
+      "func": "drawRowN",
+      "prim": "drawText16",
+      "args": {
+        "text": "segs[i]",
+        "x": "x",
+        "y": "y",
+        "color": "fg"
+      },
+      "raw": "int d = drawText16(segs[i], x, y, fg);"
+    },
+    {
+      "line": 1096,
+      "func": "drawClockArea",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "0",
+        "y": "24",
+        "w": "240",
+        "h": "80",
+        "color": "bg"
+      },
+      "raw": "fillBitmap(0,24,240,80,bg); drawBigTime(buf,34,fg,bg);"
+    },
+    {
+      "line": 1133,
+      "func": "drawWxLineAt",
+      "prim": "canvasDrawBitmap",
+      "args": {
+        "x": "x",
+        "y": "y",
+        "w": "w",
+        "h": "12",
+        "buf": "sCellBuf"
+      },
+      "raw": "k10.canvas->canvasDrawBitmap(x,y,w,12,sCellBuf); x+=w;"
+    },
+    {
+      "line": 1180,
+      "func": "drawDegWx",
+      "prim": "canvasDrawBitmap",
+      "args": {
+        "x": "x",
+        "y": "y",
+        "w": "w",
+        "h": "12",
+        "buf": "sCellBuf"
+      },
+      "raw": "k10.canvas->canvasDrawBitmap(x, y, w, 12, sCellBuf);"
+    },
+    {
+      "line": 1206,
+      "func": "drawText16Wx",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "seg",
+        "x": "x + w",
+        "y": "y",
+        "color": "fgHex",
+        "maxW": "maxW - w"
+      },
+      "raw": "w += drawText16Clip(seg, x + w, y, fgHex, maxW - w);"
+    },
+    {
+      "line": 1217,
+      "func": "drawText16Wx",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "seg",
+        "x": "x + w",
+        "y": "y",
+        "color": "fgHex",
+        "maxW": "maxW - w"
+      },
+      "raw": "if (si) { seg[si] = 0; w += drawText16Clip(seg, x + w, y, fgHex, maxW - w); }"
+    },
+    {
+      "line": 3963,
+      "func": "<global>",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "0",
+        "y": "112",
+        "w": "240",
+        "h": "38",
+        "color": "th.bg"
+      },
+      "raw": "fillBitmap(0,112,240,38,th.bg);   // ★ 随温度行上移 1px"
+    },
+    {
+      "line": 4018,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "humFull",
+        "x": "humX",
+        "y": "119",
+        "color": "dimText"
+      },
+      "raw": "drawText16(humFull, humX, 119, dimText);   // 字号/颜色与原六要素一致（16px + dimText）"
+    },
+    {
+      "line": 4021,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "dstr",
+        "x": "dateX",
+        "y": "119",
+        "color": "dimText"
+      },
+      "raw": "int dw=drawText16(dstr,dateX,119,dimText);"
+    },
+    {
+      "line": 4022,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "wstr",
+        "x": "dateX+dw+gap3",
+        "y": "119",
+        "color": "th.accent"
+      },
+      "raw": "if(weekW) drawText16(wstr,dateX+dw+gap3,119,th.accent);"
+    },
+    {
+      "line": 4083,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "\"体感\"",
+        "x": "x",
+        "y": "143",
+        "color": "th.sub"
+      },
+      "raw": "drawText16(\"体感\", x, 143, th.sub);"
+    },
+    {
+      "line": 4084,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "feel",
+        "x": "x + wFeelLbl + INNER",
+        "y": "143",
+        "color": "th.sub"
+      },
+      "raw": "drawText16(feel,   x + wFeelLbl + INNER, 143, th.sub);"
+    },
+    {
+      "line": 4086,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "SEP",
+        "x": "x - 1",
+        "y": "143",
+        "color": "th.sub"
+      },
+      "raw": "if (SEP[0]) drawText16(SEP, x - 1, 143, th.sub);   // ★ 分隔符已去掉，留空以备恢复"
+    },
+    {
+      "line": 4088,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "\"实测\"",
+        "x": "x",
+        "y": "143",
+        "color": "th.sub"
+      },
+      "raw": "drawText16(\"实测\", x, 143, th.sub);                 // ★ 实测紧贴体感数值"
+    },
+    {
+      "line": 4089,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "real",
+        "x": "x + wRealLbl + REAL_INNER",
+        "y": "143",
+        "color": "th.sub"
+      },
+      "raw": "drawText16(real,   x + wRealLbl + REAL_INNER, 143, th.sub);"
+    },
+    {
+      "line": 4091,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "pol",
+        "x": "x",
+        "y": "143",
+        "color": "th.accent"
+      },
+      "raw": "drawText16(pol,    x, 143, th.accent);"
+    },
+    {
+      "line": 4093,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "lunarUse",
+        "x": "x",
+        "y": "143",
+        "color": "th.sub"
+      },
+      "raw": "drawText16(lunarUse, x, 143, th.sub);"
+    },
+    {
+      "line": 4095,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "termTxt",
+        "x": "x",
+        "y": "143",
+        "color": "th.sub"
+      },
+      "raw": "drawText16(termTxt, x, 143, th.sub);"
+    },
+    {
+      "line": 4156,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "seg[i]",
+        "x": "x",
+        "y": "165",
+        "color": "dimText"
+      },
+      "raw": "drawText16(seg[i], x, 165, dimText);"
+    },
+    {
+      "line": 4197,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "s",
+        "x": "QX",
+        "y": "QROW(nShown)",
+        "color": "th.accent"
+      },
+      "raw": "drawText16(s, QX, QROW(nShown), th.accent);"
+    },
+    {
+      "line": 4581,
+      "func": "<global>",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "WAVE_X",
+        "y": "WAVE_Y + WAVE_H",
+        "w": "WAVE_W",
+        "h": "4",
+        "color": "th.bg"
+      },
+      "raw": "fillBitmap(WAVE_X, WAVE_Y + WAVE_H, WAVE_W, 4, th.bg);"
+    },
+    {
+      "line": 4727,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "buf",
+        "x": "RADIO_RX",
+        "y": "RADIO_RC_Y0",
+        "color": "th.sub",
+        "maxW": "RADIO_COL_W"
+      },
+      "raw": "drawText16Clip(buf, RADIO_RX, RADIO_RC_Y0, th.sub, RADIO_COL_W);"
+    },
+    {
+      "line": 4729,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "buf",
+        "x": "RADIO_RX",
+        "y": "RADIO_RC_Y1",
+        "color": "th.sub",
+        "maxW": "RADIO_COL_W"
+      },
+      "raw": "drawText16Clip(buf, RADIO_RX, RADIO_RC_Y1, th.sub, RADIO_COL_W);"
+    },
+    {
+      "line": 4752,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "buf",
+        "x": "RADIO_RX",
+        "y": "RADIO_RC_Y2",
+        "color": "th.sub",
+        "maxW": "RADIO_COL_W"
+      },
+      "raw": "drawText16Clip(buf, RADIO_RX, RADIO_RC_Y2, th.sub, RADIO_COL_W);"
+    },
+    {
+      "line": 4754,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "ri.err[0] ? ri.err : \"播放失败\"",
+        "x": "RADIO_RX",
+        "y": "RADIO_RC_Y3",
+        "color": "th.danger",
+        "maxW": "RADIO_COL_W"
+      },
+      "raw": "drawText16Clip(ri.err[0] ? ri.err : \"播放失败\", RADIO_RX, RADIO_RC_Y3, th.danger, RADIO_COL_W);"
+    },
+    {
+      "line": 4757,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "buf",
+        "x": "RADIO_RX",
+        "y": "RADIO_RC_Y3",
+        "color": "th.warn",
+        "maxW": "RADIO_COL_W"
+      },
+      "raw": "drawText16Clip(buf, RADIO_RX, RADIO_RC_Y3, th.warn, RADIO_COL_W);"
+    },
+    {
+      "line": 4796,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "ds",
+        "x": "RADIO_SIDE_X",
+        "y": "RADIO_SIDE_Y1",
+        "color": "th.sub",
+        "maxW": "RADIO_SIDE_W"
+      },
+      "raw": "drawText16Clip(ds, RADIO_SIDE_X, RADIO_SIDE_Y1, th.sub, RADIO_SIDE_W);"
+    },
+    {
+      "line": 4807,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "mp + 1",
+        "x": "lx",
+        "y": "RADIO_SIDE_Y1",
+        "color": "th.sub",
+        "maxW": "RADIO_SIDE_W"
+      },
+      "raw": "if (lw) drawText16Clip(mp + 1, lx, RADIO_SIDE_Y1, th.sub, RADIO_SIDE_W);"
+    },
+    {
+      "line": 4808,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "wtxt",
+        "x": "lx + (lw ? lw + gap : 0)",
+        "y": "RADIO_SIDE_Y1",
+        "color": "th.accent",
+        "maxW": "RADIO_SIDE_W"
+      },
+      "raw": "drawText16Clip(wtxt, lx + (lw ? lw + gap : 0), RADIO_SIDE_Y1, th.accent, RADIO_SIDE_W);"
+    },
+    {
+      "line": 4810,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "wtxt",
+        "x": "RADIO_SIDE_RIGHT - ww",
+        "y": "RADIO_SIDE_Y1",
+        "color": "th.accent",
+        "maxW": "RADIO_SIDE_W"
+      },
+      "raw": "drawText16Clip(wtxt, RADIO_SIDE_RIGHT - ww, RADIO_SIDE_Y1, th.accent, RADIO_SIDE_W);"
+    },
+    {
+      "line": 4848,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "seg[i]",
+        "x": "x",
+        "y": "RADIO_SIDE_Y2",
+        "color": "th.sub",
+        "maxW": "R - x"
+      },
+      "raw": "else                  drawText16Clip(seg[i], x, RADIO_SIDE_Y2, th.sub, R - x);"
+    },
+    {
+      "line": 4856,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "cAqi",
+        "x": "ax",
+        "y": "RADIO_SIDE_Y2",
+        "color": "th.sub",
+        "maxW": "R - ax"
+      },
+      "raw": "drawText16Clip(cAqi, ax, RADIO_SIDE_Y2, th.sub, R - ax);"
+    },
+    {
+      "line": 5001,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "buf[0]",
+        "x": "LX",
+        "y": "Y0",
+        "color": "th.text"
+      },
+      "raw": "drawText16(buf[0], LX, Y0, th.text);"
+    },
+    {
+      "line": 5025,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "\"新闻更新中\"",
+        "x": "LX",
+        "y": "Y0 + DY",
+        "color": "th.sub"
+      },
+      "raw": "drawText16(\"新闻更新中\", LX, Y0 + DY, th.sub);"
+    },
+    {
+      "line": 5090,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "buf[row + r]",
+        "x": "LX",
+        "y": "Y0 + (row + r) * DY",
+        "color": "th.sub"
+      },
+      "raw": "drawText16(buf[row + r], LX, Y0 + (row + r) * DY, th.sub);"
+    },
+    {
+      "line": 5102,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "\"新闻更新中\"",
+        "x": "LX",
+        "y": "Y0 + DY",
+        "color": "th.sub"
+      },
+      "raw": "drawText16(\"新闻更新中\", LX, Y0 + DY, th.sub);"
+    },
+    {
+      "line": 5279,
+      "func": "<global>",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "0",
+        "y": "LYRIC_Y0 - 2",
+        "w": "SCREEN_W",
+        "h": "LYRIC_DY * 7 + 4",
+        "color": "th.panel"
+      },
+      "raw": "fillBitmap(0, LYRIC_Y0 - 2, SCREEN_W, LYRIC_DY * 7 + 4, th.panel);"
+    },
+    {
+      "line": 5287,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "g_lyric.lines[idx].s",
+        "x": "0",
+        "y": "y",
+        "color": "lyricInk",
+        "maxW": "SCREEN_W"
+      },
+      "raw": "drawText16Clip(g_lyric.lines[idx].s, 0, y, lyricInk, SCREEN_W);"
+    },
+    {
+      "line": 5361,
+      "func": "<global>",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "b.x",
+        "y": "top",
+        "w": "b.w",
+        "h": "RADIO_AI_H",
+        "color": "th.panel"
+      },
+      "raw": "fillBitmap(b.x, top, b.w, RADIO_AI_H, th.panel);       // 板块底色（无左侧竖线）"
+    },
+    {
+      "line": 5376,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "b.name",
+        "x": "tx",
+        "y": "y",
+        "color": "b.color",
+        "maxW": "maxW"
+      },
+      "raw": "int wName = drawText16Clip(b.name, tx, y, b.color, maxW);"
+    },
+    {
+      "line": 5383,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "\"剩余\"",
+        "x": "rx",
+        "y": "y",
+        "color": "th.sub",
+        "maxW": "maxW"
+      },
+      "raw": "int w1 = drawText16Clip(\"剩余\", rx, y, th.sub, maxW);"
+    },
+    {
+      "line": 5384,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "b.p->win5h",
+        "x": "rx + w1",
+        "y": "y",
+        "color": "c5h",
+        "maxW": "maxW - w1"
+      },
+      "raw": "int w2 = drawText16Clip(b.p->win5h, rx + w1, y, c5h, maxW - w1);"
+    },
+    {
+      "line": 5385,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "\"%\"",
+        "x": "rx + w1 + w2",
+        "y": "y",
+        "color": "c5h",
+        "maxW": "maxW - w1 - w2"
+      },
+      "raw": "drawText16Clip(\"%\", rx + w1 + w2, y, c5h, maxW - w1 - w2);"
+    },
+    {
+      "line": 5389,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "\"5小时\"",
+        "x": "tx",
+        "y": "y",
+        "color": "th.sub",
+        "maxW": "maxW"
+      },
+      "raw": "int wA = drawText16Clip(\"5小时\", tx, y, th.sub, maxW);"
+    },
+    {
+      "line": 5390,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "r5h",
+        "x": "tx + wA + 12",
+        "y": "y",
+        "color": "b.color",
+        "maxW": "maxW - wA - 12"
+      },
+      "raw": "drawText16Clip(r5h, tx + wA + 12, y, b.color, maxW - wA - 12);   // ★ 间隙 6 → 12px"
+    },
+    {
+      "line": 5403,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "segW",
+        "x": "x3",
+        "y": "y",
+        "color": "th.sub",
+        "maxW": "maxW"
+      },
+      "raw": "drawText16Clip(segW, x3, y, th.sub, maxW);                 x3 += wW + gap3;"
+    },
+    {
+      "line": 5404,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "segP",
+        "x": "x3",
+        "y": "y",
+        "color": "cWk",
+        "maxW": "maxW - (x3 - tx"
+      },
+      "raw": "drawText16Clip(segP, x3, y, cWk, maxW - (x3 - tx));          x3 += wP + gap3;"
+    },
+    {
+      "line": 5405,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "rwk",
+        "x": "x3",
+        "y": "y",
+        "color": "th.sub",
+        "maxW": "maxW - (x3 - tx"
+      },
+      "raw": "drawText16Clip(rwk, x3, y, th.sub, maxW - (x3 - tx));"
+    },
+    {
+      "line": 5411,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "b.name",
+        "x": "tx",
+        "y": "y",
+        "color": "b.color",
+        "maxW": "maxW"
+      },
+      "raw": "int wName = drawText16Clip(b.name, tx, y, b.color, maxW);"
+    },
+    {
+      "line": 5415,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "bal",
+        "x": "bx",
+        "y": "y",
+        "color": "th.text",
+        "maxW": "maxW"
+      },
+      "raw": "drawText16Clip(bal, bx, y, th.text, maxW);"
+    },
+    {
+      "line": 5419,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "\"今日  \"",
+        "x": "tx",
+        "y": "y",
+        "color": "th.sub",
+        "maxW": "maxW"
+      },
+      "raw": "int w2 = drawText16Clip(\"今日  \", tx, y, th.sub, maxW);   // ★ 与金额间至少一个空格"
+    },
+    {
+      "line": 5420,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "b.p->today",
+        "x": "tx + w2",
+        "y": "y",
+        "color": "th.text",
+        "maxW": "maxW - w2"
+      },
+      "raw": "drawText16Clip(b.p->today, tx + w2, y, th.text, maxW - w2);"
+    },
+    {
+      "line": 5424,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "\"请求 \"",
+        "x": "tx",
+        "y": "y",
+        "color": "th.sub",
+        "maxW": "maxW"
+      },
+      "raw": "int w3 = drawText16Clip(\"请求 \", tx, y, th.sub, maxW);"
+    },
+    {
+      "line": 5425,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "b.p->requests",
+        "x": "tx + w3",
+        "y": "y",
+        "color": "th.text",
+        "maxW": "maxW - w3"
+      },
+      "raw": "int w4 = drawText16Clip(b.p->requests, tx + w3, y, th.text, maxW - w3);"
+    },
+    {
+      "line": 5426,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "\"  Token \"",
+        "x": "tx + w3 + w4",
+        "y": "y",
+        "color": "th.sub",
+        "maxW": "maxW - w3 - w4"
+      },
+      "raw": "int w5 = drawText16Clip(\"  Token \", tx + w3 + w4, y, th.sub, maxW - w3 - w4);"
+    },
+    {
+      "line": 5427,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "b.p->tokens",
+        "x": "tx + w3 + w4 + w5",
+        "y": "y",
+        "color": "th.text",
+        "maxW": "maxW - w3 - w4 - w5"
+      },
+      "raw": "drawText16Clip(b.p->tokens, tx + w3 + w4 + w5, y, th.text, maxW - w3 - w4 - w5);"
+    },
+    {
+      "line": 5454,
+      "func": "<global>",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "RADIO_RX",
+        "y": "RADIO_COL_Y",
+        "w": "RADIO_COL_W",
+        "h": "RADIO_COL_H",
+        "color": "th.bg"
+      },
+      "raw": "fillBitmap(RADIO_RX, RADIO_COL_Y, RADIO_COL_W, RADIO_COL_H, th.bg);"
+    },
+    {
+      "line": 5461,
+      "func": "<global>",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "4",
+        "y": "150",
+        "w": "232",
+        "h": "35",
+        "color": "th.bg"
+      },
+      "raw": "fillBitmap(4, 150, 232, 35, th.bg);   // 150..184，正好停在 AI 面板顶 185 之上"
+    },
+    {
+      "line": 5640,
+      "func": "<global>",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "6",
+        "y": "24",
+        "w": "228",
+        "h": "32",
+        "color": "th.panel"
+      },
+      "raw": "fillBitmap(6, 24, 228, 32, th.panel);"
+    },
+    {
+      "line": 5642,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "nm",
+        "x": "12",
+        "y": "28",
+        "color": "th.text",
+        "font": "k10.canvas->eCNAndENFont24",
+        "maxWidth": "50",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(nm, 12, 28, th.text, k10.canvas->eCNAndENFont24, 50, false);"
+    },
+    {
+      "line": 5778,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "tip",
+        "x": "6",
+        "y": "172",
+        "color": "th.sub"
+      },
+      "raw": "drawText16(tip, 6, 172, th.sub);"
+    },
+    {
+      "line": 5807,
+      "func": "<global>",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "L_X",
+        "y": "TOP",
+        "w": "L_W",
+        "h": "132",
+        "color": "th.panel"
+      },
+      "raw": "fillBitmap(L_X, TOP, L_W, 132, th.panel);"
+    },
+    {
+      "line": 5808,
+      "func": "<global>",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "L_X",
+        "y": "TOP",
+        "w": "3",
+        "h": "132",
+        "color": "th.accent"
+      },
+      "raw": "fillBitmap(L_X, TOP, 3, 132, th.accent);"
+    },
+    {
+      "line": 5809,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "\"MINIMAX\"",
+        "x": "L_X + 8",
+        "y": "TOP + 2",
+        "color": "th.accent"
+      },
+      "raw": "drawText16(\"MINIMAX\", L_X + 8, TOP + 2, th.accent);"
+    },
+    {
+      "line": 5811,
+      "func": "<global>",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "R_X",
+        "y": "TOP",
+        "w": "R_W",
+        "h": "72",
+        "color": "th.panel"
+      },
+      "raw": "fillBitmap(R_X, TOP, R_W, 72, th.panel);"
+    },
+    {
+      "line": 5812,
+      "func": "<global>",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "R_X",
+        "y": "TOP",
+        "w": "3",
+        "h": "72",
+        "color": "th.warn"
+      },
+      "raw": "fillBitmap(R_X, TOP, 3, 72, th.warn);"
+    },
+    {
+      "line": 5813,
+      "func": "<global>",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "R_X",
+        "y": "236",
+        "w": "R_W",
+        "h": "58",
+        "color": "th.panel"
+      },
+      "raw": "fillBitmap(R_X, 236, R_W, 58, th.panel);"
+    },
+    {
+      "line": 5814,
+      "func": "<global>",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "R_X",
+        "y": "236",
+        "w": "3",
+        "h": "58",
+        "color": "midColor(th.accent, th.warn"
+      },
+      "raw": "fillBitmap(R_X, 236, 3, 58, midColor(th.accent, th.warn));"
+    },
+    {
+      "line": 5853,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "\"用量\"",
+        "x": "RING_CX - wl / 2",
+        "y": "cy - 13",
+        "color": "th.sub"
+      },
+      "raw": "drawText16(\"用量\", RING_CX - wl / 2, cy - 13, th.sub);"
+    },
+    {
+      "line": 5858,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "val",
+        "x": "RING_CX - wv / 2",
+        "y": "cy - 1",
+        "color": "arc"
+      },
+      "raw": "drawText16(val, RING_CX - wv / 2, cy - 1, arc);"
+    },
+    {
+      "line": 5860,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "ringName[i]",
+        "x": "LAB_MIN_X",
+        "y": "cy - 18",
+        "color": "th.sub",
+        "maxW": "LAB_AVAIL"
+      },
+      "raw": "drawText16Clip(ringName[i], LAB_MIN_X, cy - 18, th.sub, LAB_AVAIL);"
+    },
+    {
+      "line": 5862,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "line",
+        "x": "LAB_MIN_X",
+        "y": "cy",
+        "color": "th.text",
+        "maxW": "LAB_AVAIL"
+      },
+      "raw": "drawText16Clip(line, LAB_MIN_X, cy, th.text, LAB_AVAIL);"
+    },
+    {
+      "line": 5875,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "\"DEEPSEEK\"",
+        "x": "RX",
+        "y": "y",
+        "color": "th.warn",
+        "maxW": "RW"
+      },
+      "raw": "drawText16Clip(\"DEEPSEEK\", RX, y, th.warn, RW);"
+    },
+    {
+      "line": 5879,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "line",
+        "x": "RX",
+        "y": "y",
+        "color": "th.text",
+        "maxW": "RW"
+      },
+      "raw": "drawText16Clip(line, RX, y, th.text, RW);"
+    },
+    {
+      "line": 5883,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "line",
+        "x": "RX",
+        "y": "y",
+        "color": "th.sub",
+        "maxW": "RW"
+      },
+      "raw": "drawText16Clip(line, RX, y, th.sub, RW);"
+    },
+    {
+      "line": 5888,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "line",
+        "x": "RX",
+        "y": "y",
+        "color": "th.sub",
+        "maxW": "RW"
+      },
+      "raw": "drawText16Clip(line, RX, y, th.sub, RW);"
+    },
+    {
+      "line": 5895,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "\"GEMINI\"",
+        "x": "RX",
+        "y": "y",
+        "color": "gcol",
+        "maxW": "RW"
+      },
+      "raw": "int wg = drawText16Clip(\"GEMINI\", RX, y, gcol, RW);"
+    },
+    {
+      "line": 5899,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "\"手填额度\"",
+        "x": "hx",
+        "y": "y",
+        "color": "th.sub",
+        "maxW": "RX + RW - hx"
+      },
+      "raw": "drawText16Clip(\"手填额度\", hx, y, th.sub, RX + RW - hx);"
+    },
+    {
+      "line": 5906,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "line",
+        "x": "RX",
+        "y": "y",
+        "color": "th.text",
+        "maxW": "RW"
+      },
+      "raw": "drawText16Clip(line, RX, y, th.text, RW);"
+    },
+    {
+      "line": 5915,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "line",
+        "x": "RX",
+        "y": "y",
+        "color": "th.sub",
+        "maxW": "RW"
+      },
+      "raw": "drawText16Clip(line, RX, y, th.sub, RW);"
+    },
+    {
+      "line": 5950,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "segs[i]",
+        "x": "x",
+        "y": "y",
+        "color": "fg",
+        "maxW": "w[i]"
+      },
+      "raw": "drawText16Clip(segs[i], x, y, fg, w[i]);"
+    },
+    {
+      "line": 5973,
+      "func": "<global>",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "4",
+        "y": "top",
+        "w": "232",
+        "h": "hgt",
+        "color": "th.panel"
+      },
+      "raw": "fillBitmap(4, top, 232, hgt, th.panel);"
+    },
+    {
+      "line": 5974,
+      "func": "<global>",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "4",
+        "y": "top",
+        "w": "3",
+        "h": "hgt",
+        "color": "th.accent"
+      },
+      "raw": "fillBitmap(4, top, 3, hgt, th.accent);"
+    },
+    {
+      "line": 5975,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "\"HERMES\"",
+        "x": "12",
+        "y": "top+3",
+        "color": "th.accent"
+      },
+      "raw": "drawText16(\"HERMES\", 12, top+3, th.accent);"
+    },
+    {
+      "line": 5978,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "line",
+        "x": "SCREEN_W-10-w",
+        "y": "top+3",
+        "color": "th.sub"
+      },
+      "raw": "drawText16(line, SCREEN_W-10-w, top+3, th.sub);   // 与下面「会话 消息」同色"
+    },
+    {
+      "line": 5980,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "line",
+        "x": "12",
+        "y": "top+21",
+        "color": "th.sub"
+      },
+      "raw": "drawText16(line, 12, top+21, th.sub);"
+    },
+    {
+      "line": 5987,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "line",
+        "x": "12",
+        "y": "top+39",
+        "color": "th.sub"
+      },
+      "raw": "drawText16(line, 12, top+39, th.sub);"
+    },
+    {
+      "line": 5991,
+      "func": "<global>",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "4",
+        "y": "top",
+        "w": "232",
+        "h": "hgt",
+        "color": "th.panel"
+      },
+      "raw": "fillBitmap(4, top, 232, hgt, th.panel);"
+    },
+    {
+      "line": 5992,
+      "func": "<global>",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "4",
+        "y": "top",
+        "w": "3",
+        "h": "hgt",
+        "color": "th.warn"
+      },
+      "raw": "fillBitmap(4, top, 3, hgt, th.warn);"
+    },
+    {
+      "line": 5993,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "\"WORKBUDDY\"",
+        "x": "12",
+        "y": "top+3",
+        "color": "th.warn"
+      },
+      "raw": "drawText16(\"WORKBUDDY\", 12, top+3, th.warn);"
+    },
+    {
+      "line": 5996,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "line",
+        "x": "SCREEN_W-10-w",
+        "y": "top+3",
+        "color": "th.text"
+      },
+      "raw": "drawText16(line, SCREEN_W-10-w, top+3, th.text);"
+    },
+    {
+      "line": 5999,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "line",
+        "x": "12",
+        "y": "top+20",
+        "color": "th.sub",
+        "maxW": "SCREEN_W-16"
+      },
+      "raw": "drawText16Clip(line, 12, top+20, th.sub, SCREEN_W-16);"
+    },
+    {
+      "line": 6021,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "c1",
+        "x": "10",
+        "y": "top+53",
+        "color": "th.sub",
+        "maxW": "wt"
+      },
+      "raw": "drawText16Clip(c1, 10, top+53, th.sub, wt);"
+    },
+    {
+      "line": 6022,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "c2",
+        "x": "mx",
+        "y": "top+53",
+        "color": "th.sub",
+        "maxW": "wm"
+      },
+      "raw": "drawText16Clip(c2, mx, top+53, th.sub, wm);"
+    },
+    {
+      "line": 6039,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "48",
+        "color": "th.text",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(buf,10,48,th.text,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6041,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "72",
+        "color": "th.text",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(buf,10,72,th.text,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6042,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "\"60 秒后自动返回\"",
+        "x": "10",
+        "y": "286",
+        "color": "th.sub",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(\"60 秒后自动返回\",10,286,th.sub,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6048,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "36",
+        "color": "th.text",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "snprintf(buf,sizeof(buf),\"P2 人体    %d\",digital_read(eP2)); k10.canvas->canvasText(buf,10,36,th.text,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6049,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "60",
+        "color": "th.text",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "snprintf(buf,sizeof(buf),\"P3 气体    %d\",digital_read(eP3)); k10.canvas->canvasText(buf,10,60,th.text,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6050,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "84",
+        "color": "th.text",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "snprintf(buf,sizeof(buf),\"P4 气体    %d\",digital_read(eP4)); k10.canvas->canvasText(buf,10,84,th.text,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6051,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "108",
+        "color": "th.text",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "snprintf(buf,sizeof(buf),\"P6 气体    %d\",digital_read(eP6)); k10.canvas->canvasText(buf,10,108,th.text,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6052,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "132",
+        "color": "th.text",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "snprintf(buf,sizeof(buf),\"P10 气体   %d\",digital_read(eP10)); k10.canvas->canvasText(buf,10,132,th.text,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6053,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "156",
+        "color": "th.text",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "snprintf(buf,sizeof(buf),\"P13 气体   %d (原P12)\",digital_read(eP13)); k10.canvas->canvasText(buf,10,156,th.text,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6054,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "180",
+        "color": "th.text",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "snprintf(buf,sizeof(buf),\"P14 气体   %d\",digital_read(eP14)); k10.canvas->canvasText(buf,10,180,th.text,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6055,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "204",
+        "color": "th.text",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "snprintf(buf,sizeof(buf),\"P15 气体   %d\",digital_read(eP15)); k10.canvas->canvasText(buf,10,204,th.text,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6056,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "228",
+        "color": "th.text",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "snprintf(buf,sizeof(buf),\"P8/P9 电机 %d,%d\",digital_read(eP8),digital_read(eP9)); k10.canvas->canvasText(buf,10,228,th.text,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6057,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "\"P12与I2S冲突 P11/P5被按键占用\"",
+        "x": "10",
+        "y": "252",
+        "color": "th.sub",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(\"P12与I2S冲突 P11/P5被按键占用\",10,252,th.sub,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6058,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "\"60 秒后自动返回\"",
+        "x": "10",
+        "y": "286",
+        "color": "th.sub",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(\"60 秒后自动返回\",10,286,th.sub,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6154,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "buf",
+        "x": "LX",
+        "y": "S0",
+        "color": "th.text"
+      },
+      "raw": "drawText16(buf,LX,S0,th.text);"
+    },
+    {
+      "line": 6157,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "buf",
+        "x": "LX",
+        "y": "S1",
+        "color": "th.text"
+      },
+      "raw": "drawText16(buf,LX,S1,th.text);"
+    },
+    {
+      "line": 6159,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "buf",
+        "x": "LX",
+        "y": "S2",
+        "color": "dim"
+      },
+      "raw": "drawText16(buf,LX,S2,dim);"
+    },
+    {
+      "line": 6161,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "buf",
+        "x": "LX",
+        "y": "S3",
+        "color": "dim",
+        "maxW": "SCREEN_W-LX-8"
+      },
+      "raw": "drawText16Clip(buf,LX,S3,dim,SCREEN_W-LX-8);"
+    },
+    {
+      "line": 6168,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "buf",
+        "x": "RX",
+        "y": "S0",
+        "color": "th.text",
+        "maxW": "SCREEN_W-RX-8"
+      },
+      "raw": "drawText16Clip(buf,RX,S0,th.text,SCREEN_W-RX-8);"
+    },
+    {
+      "line": 6173,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "buf",
+        "x": "RX",
+        "y": "S1",
+        "color": "dim",
+        "maxW": "SCREEN_W-RX-8"
+      },
+      "raw": "drawText16Clip(buf,RX,S1,dim,SCREEN_W-RX-8);"
+    },
+    {
+      "line": 6178,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "buf",
+        "x": "RX",
+        "y": "S2",
+        "color": "dim",
+        "maxW": "SCREEN_W-RX-8"
+      },
+      "raw": "drawText16Clip(buf,RX,S2,dim,SCREEN_W-RX-8);"
+    },
+    {
+      "line": 6182,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "buf",
+        "x": "RX",
+        "y": "S3",
+        "color": "dim",
+        "maxW": "SCREEN_W-RX-8"
+      },
+      "raw": "drawText16Clip(buf,RX,S3,dim,SCREEN_W-RX-8);"
+    },
+    {
+      "line": 6185,
+      "func": "<global>",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "10",
+        "y": "110",
+        "w": "SCREEN_W-20",
+        "h": "1",
+        "color": "dim"
+      },
+      "raw": "fillBitmap(10,110,SCREEN_W-20,1,dim);"
+    },
+    {
+      "line": 6190,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "\"【怎么用】\"",
+        "x": "10",
+        "y": "118",
+        "color": "th.accent"
+      },
+      "raw": "drawText16(\"【怎么用】\",10,118,th.accent);"
+    },
+    {
+      "line": 6198,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "lines[i]",
+        "x": "10",
+        "y": "138+i*18",
+        "color": "dim"
+      },
+      "raw": "for (int i=0;i<5;i++) drawText16(lines[i],10,138+i*18,dim);"
+    },
+    {
+      "line": 6204,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "\"192.168.4.1  http://k10.local/\"",
+        "x": "10",
+        "y": "228",
+        "color": "faint"
+      },
+      "raw": "drawText16(\"192.168.4.1  http://k10.local/\",10,228,faint);"
+    },
+    {
+      "line": 6205,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "\"http://设备IP/setup\"",
+        "x": "10",
+        "y": "246",
+        "color": "faint"
+      },
+      "raw": "drawText16(\"http://设备IP/setup\",10,246,faint);"
+    },
+    {
+      "line": 6206,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "\"可配WiFi/PC IP/API Key  PC推送80端口\"",
+        "x": "10",
+        "y": "264",
+        "color": "faint"
+      },
+      "raw": "drawText16(\"可配WiFi/PC IP/API Key  PC推送80端口\",10,264,faint);"
+    },
+    {
+      "line": 6207,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "\"60 秒后自动返回\"",
+        "x": "10",
+        "y": "282",
+        "color": "faint"
+      },
+      "raw": "drawText16(\"60 秒后自动返回\",10,282,faint);"
+    },
+    {
+      "line": 6265,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "44",
+        "color": "conn?th.accent:th.sub",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(buf,10,44,conn?th.accent:th.sub,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6267,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "68",
+        "color": "th.text",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(buf,10,68,th.text,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6269,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "92",
+        "color": "th.text",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(buf,10,92,th.text,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6271,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "116",
+        "color": "th.text",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(buf,10,116,th.text,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6274,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "140",
+        "color": "th.sub",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(buf,10,140,th.sub,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6276,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "164",
+        "color": "th.sub",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(buf,10,164,th.sub,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6277,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "\"PC 推送本机 80 端口\"",
+        "x": "10",
+        "y": "196",
+        "color": "th.sub",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(\"PC 推送本机 80 端口\",10,196,th.sub,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6278,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "\"/api/hermes /api/workbuddy\"",
+        "x": "10",
+        "y": "220",
+        "color": "th.sub",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(\"/api/hermes /api/workbuddy\",10,220,th.sub,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6279,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "\"/api/ai /api/quote /api/health\"",
+        "x": "10",
+        "y": "244",
+        "color": "th.sub",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(\"/api/ai /api/quote /api/health\",10,244,th.sub,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6280,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "\"60 秒后自动返回\"",
+        "x": "10",
+        "y": "286",
+        "color": "th.sub",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(\"60 秒后自动返回\",10,286,th.sub,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6343,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "36",
+        "color": "statusCol"
+      },
+      "raw": "drawText16(buf,10,36,statusCol);"
+    },
+    {
+      "line": 6350,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "58",
+        "color": "th.text"
+      },
+      "raw": "drawText16(buf,10,58,th.text);"
+    },
+    {
+      "line": 6354,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "80",
+        "color": "conn?th.text:th.warn"
+      },
+      "raw": "drawText16(buf,10,80,conn?th.text:th.warn);"
+    },
+    {
+      "line": 6359,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "102",
+        "color": "th.text",
+        "maxW": "SCREEN_W-20"
+      },
+      "raw": "drawText16Clip(buf,10,102,th.text,SCREEN_W-20);"
+    },
+    {
+      "line": 6364,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "124",
+        "color": "th.text",
+        "maxW": "SCREEN_W-20"
+      },
+      "raw": "drawText16Clip(buf,10,124,th.text,SCREEN_W-20);"
+    },
+    {
+      "line": 6369,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "146",
+        "color": "dim"
+      },
+      "raw": "drawText16(buf,10,146,dim);"
+    },
+    {
+      "line": 6372,
+      "func": "<global>",
+      "prim": "fillBitmap",
+      "args": {
+        "x": "10",
+        "y": "166",
+        "w": "SCREEN_W-20",
+        "h": "1",
+        "color": "dim"
+      },
+      "raw": "fillBitmap(10,166,SCREEN_W-20,1,dim);"
+    },
+    {
+      "line": 6375,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "\"【最近事件】\"",
+        "x": "10",
+        "y": "174",
+        "color": "th.accent"
+      },
+      "raw": "drawText16(\"【最近事件】\",10,174,th.accent);"
+    },
+    {
+      "line": 6382,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "194+i*22",
+        "color": "dim",
+        "maxW": "SCREEN_W-20"
+      },
+      "raw": "drawText16Clip(buf,10,194+i*22,dim,SCREEN_W-20);"
+    },
+    {
+      "line": 6388,
+      "func": "<global>",
+      "prim": "drawText16Clip",
+      "args": {
+        "text": "buf",
+        "x": "10",
+        "y": "262",
+        "color": "th.warn",
+        "maxW": "SCREEN_W-20"
+      },
+      "raw": "drawText16Clip(buf,10,262,th.warn,SCREEN_W-20);"
+    },
+    {
+      "line": 6404,
+      "func": "<global>",
+      "prim": "drawText16",
+      "args": {
+        "text": "nm",
+        "x": "x",
+        "y": "3",
+        "color": "th.text"
+      },
+      "raw": "drawText16(nm, x, 3, th.text);         // 第一行：主题名居中"
+    },
+    {
+      "line": 6452,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "\"热点 k10-screen\"",
+        "x": "10",
+        "y": "40",
+        "color": "th.text",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(\"热点 k10-screen\",10,40,th.text,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6453,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "\"本机地址 192.168.4.1\"",
+        "x": "10",
+        "y": "64",
+        "color": "th.accent",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(\"本机地址 192.168.4.1\",10,64,th.accent,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6454,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "\"手机/PC 连接热点后\"",
+        "x": "10",
+        "y": "92",
+        "color": "th.sub",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(\"手机/PC 连接热点后\",10,92,th.sub,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6455,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "\"浏览器打开 192.168.4.1\"",
+        "x": "10",
+        "y": "116",
+        "color": "th.sub",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(\"浏览器打开 192.168.4.1\",10,116,th.sub,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6456,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "\"可设置 Wi-Fi / 主题 / 电台\"",
+        "x": "10",
+        "y": "142",
+        "color": "th.sub",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(\"可设置 Wi-Fi / 主题 / 电台\",10,142,th.sub,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6457,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "\"保存后自动重启连 STA\"",
+        "x": "10",
+        "y": "168",
+        "color": "th.sub",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(\"保存后自动重启连 STA\",10,168,th.sub,k10.canvas->eCNAndENFont16,30,false);"
+    },
+    {
+      "line": 6458,
+      "func": "<global>",
+      "prim": "canvasText",
+      "args": {
+        "text": "\"A+B 长按可再次进入\"",
+        "x": "10",
+        "y": "194",
+        "color": "th.warn",
+        "font": "k10.canvas->eCNAndENFont16",
+        "maxWidth": "30",
+        "wrap": "false"
+      },
+      "raw": "k10.canvas->canvasText(\"A+B 长按可再次进入\",10,194,th.warn,k10.canvas->eCNAndENFont16,30,false);"
+    }
+  ]
+}
