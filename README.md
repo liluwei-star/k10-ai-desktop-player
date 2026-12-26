@@ -15,6 +15,38 @@ PC 端 exe 可选推送 Hermes / WorkBuddy 数据与歌词滚动。
 
 ---
 
+## 〇、项目宣传视频与真实截图
+
+### 宣传视频（68 秒全功能总览）
+
+[![行空版K10 AI桌面播放器 · 宣传视频](docs/media/promo_cover.jpg)](docs/media/k10-ai-desktop-player-promo-68s-real.mp4)
+
+> 视频文件：[`docs/media/k10-ai-desktop-player-promo-68s-real.mp4`](docs/media/k10-ai-desktop-player-promo-68s-real.mp4)
+> （1920×1080 / 68.5 秒 / H.264 / 23.1 MB）。点击封面可下载或直接播放。
+> 章节：桌面信息流 → 网络电台 → AI 用量 → 配网与主题。
+
+### 真机实拍（8 屏）
+
+| 首页 · 成都天气 | 网络电台 · 播放中 |
+|---|---|
+| ![首页](docs/media/screenshots/01_首页_成都天气.jpg) | ![网络电台](docs/media/screenshots/02_网络电台_播放中.jpg) |
+
+| 网络电台 · 歌词推送 | AI 用量 |
+|---|---|
+| ![歌词推送](docs/media/screenshots/03_网络电台_歌词推送.jpg) | ![AI用量](docs/media/screenshots/04_AI用量屏.jpg) |
+
+| 智能体用量（Hermes / WorkBuddy） | 环境说明 |
+|---|---|
+| ![智能体用量](docs/media/screenshots/05_智能体用量_HermesWorkBuddy.jpg) | ![环境说明](docs/media/screenshots/06_环境说明页.jpg) |
+
+| 网络信息 | 运行状态 |
+|---|---|
+| ![网络信息](docs/media/screenshots/07_网络信息页.jpg) | ![运行状态](docs/media/screenshots/08_运行状态页.jpg) |
+
+> 以上均为真机拍摄（2026-12-26，fw 1.5.2）。原图与视频在 [`docs/media/`](docs/media/)。
+
+---
+
 ## 一、新会话 / 新接手的人先读这几份
 
 | 顺序 | 文档 | 用途 |
@@ -23,7 +55,7 @@ PC 端 exe 可选推送 Hermes / WorkBuddy 数据与歌词滚动。
 | 2 | [`刷机说明.md`](刷机说明.md) | ★ **配套固件刷机教程**：准备、查 COM 口、整包/仅应用两条命令、下载模式、常见报错、校验值 |
 | 3 | [`功能说明及使用说明.md`](功能说明及使用说明.md) | ★ **面向最终用户的完整功能 + 使用说明**（按键/页面以源码核对为准，含 PC 端工具与串口救砖） |
 | 2 | [`docs/给别人使用指南.md`](docs/给别人使用指南.md) | 面向最终用户的使用说明，**第十四节为 12-25 最新交付说明**（覆盖前面的旧数字） |
-| 4 | [`行空版K10屏幕显示开发详细过程记录.md`](行空版K10屏幕显示开发详细过程记录.md) | 从零到一的完整开发过程（2949 行，二十一个阶段、踩坑全集与决策原因），第二十章为 12-22～12-25、第二十一章为脱敏与公开发布 |
+| 4 | [`行空版K10屏幕显示开发详细过程记录.md`](行空版K10屏幕显示开发详细过程记录.md) | 从零到一的完整开发过程（3014 行，二十二个阶段、踩坑全集与决策原因），第二十章为 12-22～12-25、第二十一章为脱敏与公开发布、第二十二章为宣传视频与真机实拍 |
 | 5 | [`docs/文档索引.md`](docs/文档索引.md) | 按「谁来读 / 什么时候看」分类的全部文档入口 |
 | 6 | [`docs/工作区/说明.md`](docs/工作区/说明.md) | 过程文档区（需求 / 决策 / 验证 / 日志 / 教训 / 专题） |
 
@@ -131,6 +163,10 @@ C:/Python/Python311/python.exe C:/Users/<username>/.platformio/packages/tool-esp
 ├── docs/                                   # 用户指南、交接、规格、验证、专题工作区
 │   ├── 给别人使用指南.md 交接摘要_20261222.md 文档索引.md
 │   ├── 屏幕布局规格.md / .json             # 由 tools/extract_ui_layout.py 自动生成，勿手改
+│   ├── media/                              # ★ 宣传视频 + 8 张真机实拍（README 顶部引用）
+│   │   ├── k10-ai-desktop-player-promo-68s-real.mp4
+│   │   ├── promo_cover.jpg                 # 视频封面
+│   │   └── screenshots/                    # 8 张真机屏摄（按页面顺序编号）
 │   └── 工作区/                             # 需求/决策/调研/验证/日志/任务·教训 + 三个专题
 ├── backups/                                # 历次完整备份 zip 与回退前单文件备份
 ├── logs/                                   # 新实机串口日志放这里（不进备份包）
