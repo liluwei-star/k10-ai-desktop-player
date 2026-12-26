@@ -19,10 +19,12 @@ PC 端 exe 可选推送 Hermes / WorkBuddy 数据与歌词滚动。
 
 ### 宣传视频（68 秒全功能总览）
 
-[![行空版K10 AI桌面播放器 · 宣传视频](docs/media/promo_cover.jpg)](docs/media/k10-ai-desktop-player-promo-68s-real.mp4)
+[![行空版K10 AI桌面播放器 · 宣传视频](docs/media/promo_cover.jpg)](docs/media/k10-ai-desktop-player-promo-68s-720p.mp4)
 
-> 视频文件：[`docs/media/k10-ai-desktop-player-promo-68s-real.mp4`](docs/media/k10-ai-desktop-player-promo-68s-real.mp4)
-> （1920×1080 / 68.5 秒 / H.264 / 23.1 MB）。点击封面可下载或直接播放。
+> 视频文件：[`docs/media/k10-ai-desktop-player-promo-68s-720p.mp4`](docs/media/k10-ai-desktop-player-promo-68s-720p.mp4)
+> （1280×720 / 68.5 秒 / H.264 / 3.4 MB）。点击封面可下载或直接播放。
+> 1080p 原版（24 MB）见
+> [Release 附件](https://github.com/liluwei-star/k10-ai-desktop-player/releases/tag/v1.5.2)。
 > 章节：桌面信息流 → 网络电台 → AI 用量 → 配网与主题。
 
 ### 真机实拍（8 屏）
@@ -164,7 +166,7 @@ C:/Python/Python311/python.exe C:/Users/<username>/.platformio/packages/tool-esp
 │   ├── 给别人使用指南.md 交接摘要_20261222.md 文档索引.md
 │   ├── 屏幕布局规格.md / .json             # 由 tools/extract_ui_layout.py 自动生成，勿手改
 │   ├── media/                              # ★ 宣传视频 + 8 张真机实拍（README 顶部引用）
-│   │   ├── k10-ai-desktop-player-promo-68s-real.mp4
+│   │   ├── k10-ai-desktop-player-promo-68s-720p.mp4
 │   │   ├── promo_cover.jpg                 # 视频封面
 │   │   └── screenshots/                    # 8 张真机屏摄（按页面顺序编号）
 │   └── 工作区/                             # 需求/决策/调研/验证/日志/任务·教训 + 三个专题
