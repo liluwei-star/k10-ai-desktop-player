@@ -1,6 +1,7 @@
 # 行空版K10 AI桌面播放器
 
-> **公开发布**：https://github.com/liluwei-star/ （GitHub 账号 `liluwei-star`）
+> **公开发布仓库**：https://github.com/liluwei-star/k10-ai-desktop-player
+> **最新版本下载**：https://github.com/liluwei-star/k10-ai-desktop-player/releases/tag/v1.5.2
 > 工程历史名称：行空版 K10 屏幕显示开发
 
 基于 **DFRobot UNIHIKER K10（ESP32-S3 / 8MB PSRAM / 16MB Flash）** 的桌面信息屏固件与 PC 端配套工具。
@@ -9,7 +10,8 @@ PC 端 exe 可选推送 Hermes / WorkBuddy 数据与歌词滚动。
 
 - 固件版本：`1.5.2`（`include/config.h`）
 - 设备名：`k10-screen`，配网热点 `k10-screen`，mDNS `k10.local`，UDP 发现端口 `8267`（HTTP 80）
-- 最新完整备份：`backups/K10_AP模式关闭电台_文档补全_20261225_203015.zip`（1654 文件 / 19.56 MB）
+- 最新完整备份：`backups/K10_脱敏后发布前最终版_20261225_205218.zip`（1656 文件 / 19.57 MB，CRC 校验 OK）
+- 公开发布状态：**已发布** v1.5.2（仓库 `k10-ai-desktop-player`，public，187 文件；Release 附整包 / 仅应用固件与刷机交付包）
 
 ---
 
@@ -21,7 +23,7 @@ PC 端 exe 可选推送 Hermes / WorkBuddy 数据与歌词滚动。
 | 2 | [`刷机说明.md`](刷机说明.md) | ★ **配套固件刷机教程**：准备、查 COM 口、整包/仅应用两条命令、下载模式、常见报错、校验值 |
 | 3 | [`功能说明及使用说明.md`](功能说明及使用说明.md) | ★ **面向最终用户的完整功能 + 使用说明**（按键/页面以源码核对为准，含 PC 端工具与串口救砖） |
 | 2 | [`docs/给别人使用指南.md`](docs/给别人使用指南.md) | 面向最终用户的使用说明，**第十四节为 12-25 最新交付说明**（覆盖前面的旧数字） |
-| 4 | [`行空版K10屏幕显示开发详细过程记录.md`](行空版K10屏幕显示开发详细过程记录.md) | 从零到一的完整开发过程（2864 行，二十个阶段、踩坑全集与决策原因），第二十章为 12-22～12-25 |
+| 4 | [`行空版K10屏幕显示开发详细过程记录.md`](行空版K10屏幕显示开发详细过程记录.md) | 从零到一的完整开发过程（2949 行，二十一个阶段、踩坑全集与决策原因），第二十章为 12-22～12-25、第二十一章为脱敏与公开发布 |
 | 5 | [`docs/文档索引.md`](docs/文档索引.md) | 按「谁来读 / 什么时候看」分类的全部文档入口 |
 | 6 | [`docs/工作区/说明.md`](docs/工作区/说明.md) | 过程文档区（需求 / 决策 / 验证 / 日志 / 教训 / 专题） |
 
@@ -37,7 +39,8 @@ PC 端 exe 可选推送 Hermes / WorkBuddy 数据与歌词滚动。
 | [`K10_firmware_1.5.2_20261225.bin`](K10_firmware_1.5.2_20261225.bin) | 1,640,240 B | `0x0` | **整包**：含 bootloader + 分区表 + boot_app0 + 应用，全新设备 / 换芯片 / 救砖一条命令刷全片 |
 | [`K10_app_1.5.2_20261225.bin`](K10_app_1.5.2_20261225.bin) | 1,574,704 B | `0x10000` | **仅应用**：升级固件，**保留 NVS 配置**（WiFi、API Key、主题、台单不丢） |
 
-**发给别人时直接发这一个包即可**：[`K10_刷机交付包_1.5.2_20261225.zip`](K10_刷机交付包_1.5.2_20261225.zip)（含上面两个 bin + [`刷机说明.md`](刷机说明.md)）。
+**发给别人时直接发这一个包即可**：[`K10_刷机交付包_1.5.2_20261225.zip`](K10_刷机交付包_1.5.2_20261225.zip)（含上面两个 bin + [`刷机说明.md`](刷机说明.md)，2,085,778 B）。
+GitHub Release 上同名附件为 ASCII 名 `K10_flash_package_1.5.2_20261225.zip`，内容与 SHA256 完全一致。
 
 两条命令任选（COM13 换成实际串口；K10 通过 DTR/RTS 自动进入下载模式，一般无需按 BOOT）。
 **完整手把手教程（驱动、查 COM 口、进下载模式、常见报错）见 [`刷机说明.md`](刷机说明.md)：**
@@ -56,7 +59,8 @@ C:/Python/Python311/python.exe C:/Users/<username>/.platformio/packages/tool-esp
 > 整包由 `esptool.py merge_bin` 生成：`bootloader@0x0` + `partitions@0x8000` + `boot_app0@0xd000` + `firmware.bin@0x10000`；
 > 两个 `boot_app0.bin` 来源 md5 一致（`e6327541…`），分区表见 `partitions.csv`。
 > SHA256：整包 `e23aeaf4cf853a49ea4a184e37220c5287ec26f94ceb98fa5fa85fc9eb603fdb`；
-> 仅应用 `6911bdac1abf5be6e7cab924815257a1e31ec1b0f2bb7c8711fe6c20ca03c028`。
+> 仅应用 `6911bdac1abf5be6e7cab924815257a1e31ec1b0f2bb7c8711fe6c20ca03c028`；
+> 交付包 `2a49077bd82a6d563abccec461730e90561c40095f18e67aa91bbcc74b74e1f0`。
 > 这两个 bin 是 12-25 最终固件（AP 配网跳过电台初始化），与当前源码逐字节对应。
 
 ---
