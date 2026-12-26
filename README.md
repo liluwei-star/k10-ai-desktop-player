@@ -10,7 +10,7 @@ PC 端 exe 可选推送 Hermes / WorkBuddy 数据与歌词滚动。
 
 - 固件版本：`1.5.2`（`include/config.h`）
 - 设备名：`k10-screen`，配网热点 `k10-screen`，mDNS `k10.local`，UDP 发现端口 `8267`（HTTP 80）
-- 最新完整备份：`backups/K10_脱敏后发布前最终版_20261225_205218.zip`（1656 文件 / 19.57 MB，CRC 校验 OK）
+- 最新完整备份：`backups/K10_发布含宣传视频与真机实拍_20261226_113855.zip`（1667 文件 / 47.23 MB，CRC 校验 OK）
 - 公开发布状态：**已发布** v1.5.2（仓库 `k10-ai-desktop-player`，public，187 文件；Release 附整包 / 仅应用固件与刷机交付包）
 
 ---
